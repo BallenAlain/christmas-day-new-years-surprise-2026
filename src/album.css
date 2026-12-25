@@ -1,0 +1,43 @@
+.hunt.album {
+  --album-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --album-script: "Snell Roundhand", "Apple Chancery", "URW Chancery L", Georgia, serif;
+  background: radial-gradient(ellipse at top left, #345849, transparent 64rem), #11382f;
+}
+.album .hunt-inner { width: min(92%, 1140px); padding-top: clamp(22px, 4vw, 48px) }
+.album .album-cover {
+  isolation: isolate; position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.2fr 1fr; align-items: center;
+  padding: clamp(28px, 5vw, 64px); min-height: 310px;
+  border: 1px solid #c9ad7880; background: #173f33;
+  box-shadow: 0 8px 24px #08251f55;
+}
+.cover-landscape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: -3 }
+.album-cover::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(95deg, #102f2bf5 10%, #13362dd9 52%, #0c2e28a8) }
+.album-cover::after { content: ""; position: absolute; inset: 7px; border: 1px solid #d7bb804f; pointer-events: none }
+.album-cover .cover-branch { width: 185px; z-index: -1; opacity: .95 }
+.cover-letter { position: relative; z-index: 1 }
+.album .cover-letter h1 { font: 500 clamp(42px, 6.2vw, 83px)/.98 var(--album-display); letter-spacing: -.06em; color: #fff4dd; margin: 0 }
+.cover-letter h1 em { display: block; font: italic 1.12em/1.1 var(--album-script); color: #f3d39a; margin: 3px 0 12px }
+.album .cover-letter p { max-width: 30ch; font: 400 clamp(15px, 1.5vw, 18px)/1.55 "Avenir Next", system-ui, sans-serif; color: #ede7d6 }
+.cover-prints { position: relative; width: min(100%,295px); aspect-ratio: 1.45; justify-self: center }
+.cover-prints img { position: absolute; height: 90%; width: 58%; object-fit: cover; border: 5px solid #fff2d8; border-bottom-width: 16px; box-shadow: 2px 7px 14px #10241eb3 }
+.cover-prints img:first-child { left: 2%; top: 0; transform: rotate(-12deg) }
+.cover-prints img:nth-child(2) { right: 0; bottom: 0; transform: rotate(9deg) }
+.cover-prints i { position: absolute; bottom: -3%; right: -2%; display: grid; place-items: center; width: 41px; height: 41px; border: 3px double #dca48a; border-radius: 50%; color: #ffe7ab; background: #963a43; box-shadow: 1px 3px 5px #0005 }
+.album .photo-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(14px, 2.5vw, 30px); margin: clamp(32px, 5vw, 60px) 0 18px }
+.album .photo-grid a { padding: clamp(6px, .8vw, 10px); background: linear-gradient(148deg,#fff7e7,#eee1c4); border-radius: 2px; transition: transform .2s, box-shadow .2s }
+.album .photo-grid a::before { content: ""; position: absolute; z-index: 1; width: 25%; height: 13px; top: -5px; left: 37%; transform: rotate(-5deg); background: #d8bb87dc; clip-path: polygon(2% 0,100% 6%,97% 92%,0 100%) }
+.album .photo-grid a:nth-child(3n)::before { transform: rotate(5deg) }
+.album .photo-grid a:is(:hover,:focus-visible) { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 12px 20px #071e1875 }
+.album .photo-grid img { aspect-ratio: 1.12; border-radius: 1px }
+.album .photo-grid a span { font: italic 500 clamp(16px,2vw,23px)/1.15 var(--album-display); color: #42372b; padding: 12px 1px 6px }
+@media(max-width:850px){.album .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+  .album .photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .album .album-cover { grid-template-columns:1fr; gap:22px; padding:32px 24px 22px; text-align:center }
+  .album .cover-letter h1 { font-size:clamp(38px,8.4vw,52px) }
+  .album .cover-letter p { margin:auto }
+  .cover-prints { width:155px }
+  .cover-prints i { width:27px;height:27px }
+}
+@media(prefers-reduced-motion:reduce){.album .photo-grid a{transition:none}}
